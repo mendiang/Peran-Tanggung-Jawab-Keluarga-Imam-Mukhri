@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMK 5.3 - Peran & Tanggung Jawab</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1e3a8a;
+            --primary-green: #0f6e56;
+            --bg-light: #f8fafc;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --suami-color: #3b82f6;
+            --istri-color: #10b981;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+            overflow: hidden;
+            padding: 40px;
+        }
+
+        /* Header Section */
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .header-title h1 {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin: 0;
+        }
+
+        .header-title p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin: 4px 0 0 0;
+        }
+
+        .header-code {
+            background: #f1f5f9;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .pills-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .pill {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: white;
+        }
+        .pill-qiwamah { background: #0d9488; }
+        .pill-musyawarah { background: #0f766e; }
+        .pill-lengkap { background: #115e59; }
+        .pill-peran { background: #134e4a; }
+
+        /* Roles Grid */
+        .roles-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .role-card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .role-header {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .role-suami { background-color: #eff6ff; border-top: 4px solid var(--suami-color); }
+        .role-istri { background-color: #ecfdf5; border-top: 4px solid var(--istri-color); }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: white;
+            font-size: 18px;
+        }
+        .bg-suami { background: var(--suami-color); }
+        .bg-istri { background: var(--istri-color); }
+
+        .role-info h2 { font-size: 18px; margin: 0; }
+        .role-info span { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+
+        .role-body { padding: 20px; }
+        .section-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            color: #3b82f6;
+            margin-bottom: 15px;
+            display: block;
+        }
+        .label-istri { color: #10b981; }
+
+        .responsibility-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+        }
+
+        .responsibility-list li {
+            font-size: 13.5px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .responsibility-list li::before {
+            content: "•";
+            color: var(--primary-blue);
+            font-weight: bold;
+        }
+
+        .badge-p {
+            font-size: 10px;
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: auto;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+
+        /* Shared Responsibility Section */
+        .shared-section {
+            background: var(--primary-blue);
+            border-radius: 12px;
+            padding: 25px;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .shared-header h3 { margin: 0 0 5px 0; font-size: 18px; }
+        .shared-header p { margin: 0 0 20px 0; font-size: 13px; opacity: 0.8; }
+
+        .shared-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .shared-item {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            gap: 12px;
+            font-size: 13px;
+            align-items: center;
+        }
+
+        .num-badge {
+            background: white;
+            color: var(--primary-blue);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        /* Table Section */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            margin-bottom: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th {
+            background: #f8fafc;
+            text-align: left;
+            padding: 12px;
+            border-bottom: 2px solid var(--border);
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        .person-pill {
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 11px;
+        }
+        .p-suami { background: #dbeafe; color: #1e40af; }
+        .p-istri { background: #d1fae5; color: #065f46; }
+        .p-bersama { background: #f3e8ff; color: #6b21a8; }
+
+        /* Mechanism Section */
+        .mechanism-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .mech-card {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .mech-card h4 { margin: 0 0 8px 0; font-size: 14px; color: var(--primary-blue); }
+        .mech-card p { margin: 0; font-size: 12px; color: var(--text-muted); }
+
+        .footer-note {
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            padding: 20px;
+            border-radius: 8px;
+            font-style: italic;
+            font-size: 13px;
+            color: #92400e;
+        }
+
+        @media (max-width: 768px) {
+            .roles-grid, .shared-grid, .mechanism-grid { grid-template-columns: 1fr; }
+            .container { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-top">
+        <div class="header-title">
+            <h1>Peran & Tanggung Jawab</h1>
+            <p>Klausul 5.3 — Sistem Manajemen Keluarga Imam Mukhri</p>
+        </div>
+        <div class="header-code">SMK/5.0/2025</div>
+    </div>
+
+    <div class="pills-container">
+        <span class="pill pill-qiwamah">Qiwamah (Kepemimpinan Islam)</span>
+        <span class="pill pill-musyawarah">Musyawarah & Mufakat</span>
+        <span class="pill pill-lengkap">Saling Melengkapi</span>
+        <span class="pill pill-peran">Berbasis Peran</span>
+    </div>
+
+    <div class="roles-grid">
+        <!-- Card Suami -->
+        <div class="role-card">
+            <div class="role-header role-suami">
+                <div class="avatar bg-suami">IM</div>
+                <div class="role-info">
+                    <h2>Suami</h2>
+                    <span>Pemimpin Utama - Qawwam</span>
+                </div>
+            </div>
+            <div class="role-body">
+                <span class="section-label">Tanggung Jawab</span>
+                <ul class="responsibility-list">
+                    <li>Menetapkan visi keluarga <span class="badge-p">P-05</span></li>
+                    <li>Memimpin musyawarah strategis <span class="badge-p">P-02</span></li>
+                    <li>Memastikan konsistensi SMK <span class="badge-p">Semua</span></li>
+                    <li>Menjadi teladan nilai Islam <span class="badge-p">P-01</span></li>
+                    <li>Nafkah & keamanan <span class="badge-p">P-03</span></li>
+                    <li>Evaluasi bulanan SMK <span class="badge-p">P-09</span></li>
+                </ul>
+                <span class="section-label">Domain Keputusan</span>
+                <ul class="responsibility-list">
+                    <li>Persetujuan akhir investasi besar</li>
+                    <li>Keputusan darurat (unilateral)</li>
+                    <li>Posisi keluarga thdp pihak luar</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card Istri -->
+        <div class="role-card">
+            <div class="role-header role-istri">
+                <div class="avatar bg-istri">IS</div>
+                <div class="role-info">
+                    <h2>Istri</h2>
+                    <span>Mitra Strategis - Manajer Operasional</span>
+                </div>
+            </div>
+            <div class="role-body">
+                <span class="section-label label-istri">Tanggung Jawab</span>
+                <ul class="responsibility-list">
+                    <li>Operasional harian rumah tangga <span class="badge-p">P-03</span></li>
+                    <li>Memberikan masukan strategis <span class="badge-p">P-02</span></li>
+                    <li>Pencatatan & dokumentasi SMK <span class="badge-p">P-03</span></li>
+                    <li>Kualitas komunikasi & harmoni <span class="badge-p">P-01</span></li>
+                    <li>Hubungan keluarga besar <span class="badge-p">P-04</span></li>
+                    <li>Mendorong rencana yang disepakati <span class="badge-p">P-05</span></li>
+                </ul>
+                <span class="section-label label-istri">Domain Keputusan</span>
+                <ul class="responsibility-list">
+                    <li>Operasional rumah tangga harian</li>
+                    <li>Keputusan darurat (jika suami tak ada)</li>
+                    <li>Pencatatan & laporan bulanan</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="shared-section">
+        <div class="shared-header">
+            <h3>Tanggung Jawab Bersama</h3>
+            <p>Dijalankan secara kolektif — Level Strategis</p>
+        </div>
+        <div class="shared-grid">
+            <div class="shared-item"><div class="num-badge">1</div> Merumuskan visi, misi & nilai keluarga.</div>
+            <div class="shared-item"><div class="num-badge">2</div> Evaluasi bulanan & semesteran PDCA.</div>
+            <div class="shared-item"><div class="num-badge">3</div> Keputusan pada domain bersama.</div>
+            <div class="shared-item"><div class="num-badge">4</div> Memastikan kebutuhan stakeholders terpenuhi.</div>
+            <div class="shared-item"><div class="num-badge">5</div> Meninjau & memperbarui dokumen SMK.</div>
+            <div class="shared-item"><div class="num-badge">6</div> Saling mendukung pengembangan diri.</div>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <span class="section-label" style="color: var(--primary-blue)">Pembagian Domain Keputusan</span>
+        <table>
+            <thead>
+                <tr>
+                    <th>Domain</th>
+                    <th>Penanggung Jawab</th>
+                    <th>Pendukung</th>
+                    <th>Mekanisme</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Keuangan & Investasi</td>
+                    <td><span class="person-pill p-suami">Suami</span> persetujuan</td>
+                    <td><span class="person-pill p-istri">Istri</span> operasional</td>
+                    <td>Musyawarah untuk nominal besar</td>
+                </tr>
+                <tr>
+                    <td>Rumah Tangga Harian</td>
+                    <td><span class="person-pill p-istri">Istri</span> operasional</td>
+                    <td><span class="person-pill p-suami">Suami</span> mengetahui</td>
+                    <td>Laporan mingguan/bulanan</td>
+                </tr>
+                <tr>
+                    <td>Hubungan Keluarga</td>
+                    <td><span class="person-pill p-bersama">Bersama</span></td>
+                    <td><span class="person-pill p-bersama">Bersama</span></td>
+                    <td>Final di tangan Suami jika buntu</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="mechanism-grid">
+        <div class="mech-card">
+            <h4>Bulanan</h4>
+            <p>Evaluasi proses, KPI, & perbaikan</p>
+        </div>
+        <div class="mech-card">
+            <h4>Semesteran</h4>
+            <p>Evaluasi milestone & visi</p>
+        </div>
+        <div class="mech-card">
+            <h4>Tahunan</h4>
+            <p>Evaluasi total & target baru</p>
+        </div>
+        <div class="mech-card">
+            <h4>Insidental</h4>
+            <p>Jika ada perubahan kondisi signifikan</p>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        "Kepemimpinan keluarga yang baik bukan diukur dari seberapa banyak keputusan yang dibuat secara sepihak, melainkan dari seberapa konsisten nilai-nilai diterapkan dan seberapa nyata komitmen terhadap kesejahteraan bersama."
+        <br><br>
+        <strong>SMK Klausul 5.3 — Catatan Penerapan</strong>
+    </div>
+</div>
+
+</body>
+</html>
